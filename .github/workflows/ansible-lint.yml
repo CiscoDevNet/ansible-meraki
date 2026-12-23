@@ -8,14 +8,14 @@ jobs:
       contains: none
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
 
       - name: Get changed files in the docs folder
         id: changed-files-specific
-        uses: tj-actions/changed-files@v35
+        uses: tj-actions/changed-files@039afcd1024c210363c9d3fc8fd07e1f3fcf2867 # v35.9.3
         with:
           files: tests/*
 
@@ -27,7 +27,7 @@ jobs:
 
       - name: Set up Python
         if: steps.changed-files-specific.outputs.any_changed == 'true'
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4.9.1
 
       - name: Install ansible-base (devel)
         if: steps.changed-files-specific.outputs.any_changed == 'true'
